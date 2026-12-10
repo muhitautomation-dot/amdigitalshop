@@ -596,7 +596,12 @@
         <div class="modal-sheet">
             <div class="popup-close-btn" onclick="closeOrderModal()"><i class="fa-solid fa-xmark"></i></div>
             <h3 id="modal-product-title" style="margin-bottom: 4px; font-size: 17px;">Project Order</h3>
-            <p id="modal-product-price" style="font-size: 13px; color: var(--success); font-weight: 700; margin-bottom: 16px;">Price: BDT 0</p>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 10px; flex-wrap: wrap;">
+                <p id="modal-product-price" style="font-size: 13px; color: var(--success); font-weight: 700; margin: 0;">Price: BDT 0</p>
+                <button type="button" id="modal-demo-video-btn" class="btn" onclick="openProjectDemoVideo()" style="width: auto; padding: 7px 14px; font-size: 12px; border-radius: 20px; background: #FF0000; box-shadow: 0 4px 12px rgba(255,0,0,0.25);">
+                    <i class="fa-solid fa-circle-play"></i> Demo Video
+                </button>
+            </div>
             
             <form id="custom-order-form" onsubmit="submitCustomOrder(event)">
                 <!-- Image Upload (Base64) -->
@@ -1024,6 +1029,18 @@
             document.getElementById('modal-product-title').innerText = selectedProductForOrder.name;
             document.getElementById('modal-product-price').innerText = `Price: BDT ${selectedProductForOrder.price || 0}`;
             document.getElementById('order-modal').classList.add('active');
+        }
+
+		function openProjectDemoVideo() {
+            if (selectedProductForOrder && selectedProductForOrder.demoVideoUrl && selectedProductForOrder.demoVideoUrl.trim() !== '') {
+                let url = selectedProductForOrder.demoVideoUrl.trim();
+                if (!/^https?:\/\//i.test(url)) {
+                    url = 'https://' + url;
+                }
+                window.open(url, '_blank');
+            } else {
+                showAlert('info', 'No Demo Video', 'Demo video has not been added for this project yet.');
+            }
         }
 
         function closeOrderModal() {
